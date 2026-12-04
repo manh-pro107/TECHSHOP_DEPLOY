@@ -1,0 +1,51 @@
+
+# ==============================
+# ENVIRONMENT - NEVER COMMIT
+# ==============================
+**/.env
+**/.env.*
+!**/.env.example
+
+# ==============================
+# FRONTEND - VUE / NODE
+# ==============================
+**/node_modules/
+**/dist/
+**/.vite/
+
+# ==============================
+# BACKEND - LARAVEL
+# ==============================
+**/vendor/
+**/storage/logs/*
+**/bootstrap/cache/*
+**/public/hot
+**/public/build/
+**/public/storage
+
+# ==============================
+# PYTHON - AI ENGINE
+# ==============================
+**/.venv/
+**/venv/
+**/__pycache__/
+**/*.pyc
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+
+# ==============================
+# LOGS
+# ==============================
+**/*.log
+
+# ==============================
+# IDE / WINDOWS
+# ==============================
+**/.idea/
+**/.vscode/
+.DS_Store
+Thumbs.db
+
+# Generated ChromaDB data
+AI_Engine/data/chroma/
