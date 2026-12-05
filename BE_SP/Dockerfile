@@ -9,9 +9,7 @@ RUN install-php-extensions \
     gd \
     zip \
     exif \
-    pcntl \
-    && mkdir -p /tmp/composer \
-    && chown -R www-data:www-data /tmp/composer
+    pcntl
 
 ENV COMPOSER_HOME=/tmp/composer
 ENV NGINX_HTTP_PORT=10000
@@ -19,6 +17,14 @@ ENV NGINX_HTTP_PORT=10000
 WORKDIR /var/www/html
 
 COPY --chown=www-data:www-data . .
+
+RUN mkdir -p bootstrap/cache \
+    storage/framework/cache/data \
+    storage/framework/sessions \
+    storage/framework/views \
+    storage/logs \
+    /tmp/composer \
+    && chown -R www-data:www-data bootstrap/cache storage /tmp/composer
 
 USER www-data
 
